@@ -1,0 +1,618 @@
+[
+ {
+  "id": "incomplete_request",
+  "description": "User starts with an incomplete request",
+  "turns": [
+   {
+    "user": "I want to travel somewhere in Europe for a weekend.",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "request_slot"
+   },
+   {
+    "user": "Trento, Italy.",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Trento"
+    },
+    "helpers": {},
+    "action": "request_slot"
+   },
+   {
+    "user": "Around €120, including everything.",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "budget": "around €120"
+    },
+    "helpers": {},
+    "action": "request_slot"
+   },
+   {
+    "user": "Two or three days.",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "nights": "two or three days"
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "A nice city, but I don't want to spend too much on transportation.",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "interests": [
+      "culture"
+     ],
+     "cheap_transport": true
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "Yes, that works",
+    "intents": [
+     "affirm"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "present_itinerary",
+    "checks": {
+     "plan": {
+      "destination": "Verona",
+      "nights": 1
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "several_constraints",
+  "description": "User gives several constraints in one message",
+  "turns": [
+   {
+    "user": "I'm in Milan, I have 250 euros and two nights next weekend, and I love good food",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Milan",
+     "budget": "250 euros",
+     "nights": "two nights",
+     "depart_date": "next weekend",
+     "interests": [
+      "food"
+     ]
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "What about the second one?",
+    "intents": [
+     "select_option"
+    ],
+    "slots": {},
+    "helpers": {
+     "option_ref": "second"
+    },
+    "action": "present_itinerary"
+   }
+  ]
+ },
+ {
+  "id": "budget_changed",
+  "description": "User changes the budget halfway through",
+  "turns": [
+   {
+    "user": "Two nights from Verona for 300 euros please",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Verona",
+     "budget": "300 euros",
+     "nights": "two nights"
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "The first one",
+    "intents": [
+     "select_option"
+    ],
+    "slots": {},
+    "helpers": {
+     "option_ref": "first"
+    },
+    "action": "present_itinerary"
+   },
+   {
+    "user": "Actually my budget is 250 euros",
+    "intents": [
+     "change_plan"
+    ],
+    "slots": {
+     "budget": "250 euros"
+    },
+    "helpers": {},
+    "action": "report_change",
+    "checks": {
+     "same_plan": true,
+     "state": {
+      "budget": 250.0,
+      "nights": [
+       2
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "contradiction",
+  "description": "User contradicts an earlier hard requirement without saying so",
+  "turns": [
+   {
+    "user": "From Bologna, 100 euros, one night",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Bologna",
+     "budget": "100 euros",
+     "nights": "one night"
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "I have 200 euros for this trip",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "budget": "200 euros"
+    },
+    "helpers": {},
+    "action": "confirm_change",
+    "checks": {
+     "state": {
+      "budget": 100.0
+     }
+    }
+   },
+   {
+    "user": "Yes",
+    "intents": [
+     "affirm"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "offer_trips",
+    "checks": {
+     "state": {
+      "budget": 200.0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "rejects_offers",
+  "description": "User rejects the suggestions and wants others",
+  "turns": [
+   {
+    "user": "Leaving from Milan with 260 euros for 2 nights",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Milan",
+     "budget": "260 euros",
+     "nights": "2 nights"
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "No, I don't like any of those",
+    "intents": [
+     "deny"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "offer_trips",
+    "checks": {
+     "no_repeats": true
+    }
+   },
+   {
+    "user": "The cheapest one then",
+    "intents": [
+     "select_option"
+    ],
+    "slots": {},
+    "helpers": {
+     "option_ref": "cheapest"
+    },
+    "action": "present_itinerary"
+   }
+  ]
+ },
+ {
+  "id": "impossible_trip",
+  "description": "User asks for something impossible within the constraints",
+  "turns": [
+   {
+    "user": "From Trento, 50 euros, 2 nights",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Trento",
+     "budget": "50 euros",
+     "nights": "2 nights"
+    },
+    "helpers": {},
+    "action": "propose_relaxation"
+   },
+   {
+    "user": "Okay, sure",
+    "intents": [
+     "affirm"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "offer_trips",
+    "checks": {
+     "state": {
+      "nights": [
+       0
+      ],
+      "budget": 50.0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "out_of_domain",
+  "description": "User asks for something the system does not do",
+  "turns": [
+   {
+    "user": "From Trento please",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Trento"
+    },
+    "helpers": {},
+    "action": "request_slot"
+   },
+   {
+    "user": "Can you tell me a joke?",
+    "intents": [
+     "out_of_scope"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "fallback",
+    "checks": {
+     "state": {
+      "origin": "Trento"
+     }
+    }
+   },
+   {
+    "user": "My budget is 150 euros",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "budget": "150 euros"
+    },
+    "helpers": {},
+    "action": "request_slot"
+   }
+  ]
+ },
+ {
+  "id": "one_part_changed",
+  "description": "User changes one part and the rest stays",
+  "turns": [
+   {
+    "user": "From Verona to Munich, 340 euros, 2 nights",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Verona",
+     "destination": "Munich",
+     "budget": "340 euros",
+     "nights": "2 nights"
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "Yes please",
+    "intents": [
+     "affirm"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "present_itinerary"
+   },
+   {
+    "user": "Can I have a private room instead?",
+    "intents": [
+     "change_plan"
+    ],
+    "slots": {
+     "room_type": "private room"
+    },
+    "helpers": {
+     "plan_part": "accommodation"
+    },
+    "action": "report_change",
+    "checks": {
+     "kept": [
+      "destination",
+      "nights",
+      "out",
+      "back",
+      "activities"
+     ]
+    }
+   },
+   {
+    "user": "Is there an earlier bus back?",
+    "intents": [
+     "change_plan"
+    ],
+    "slots": {},
+    "helpers": {
+     "plan_part": "transport",
+     "direction": "earlier",
+     "leg": "return"
+    },
+    "action": "report_change",
+    "checks": {
+     "kept": [
+      "destination",
+      "nights",
+      "out",
+      "room_type"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "dates_changed",
+  "description": "User changes the date and keeps the preferences",
+  "turns": [
+   {
+    "user": "Trip from Verona to Munich next weekend, 300 euros, 2 nights",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Verona",
+     "destination": "Munich",
+     "depart_date": "next weekend",
+     "budget": "300 euros",
+     "nights": "2 nights"
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "Yes",
+    "intents": [
+     "affirm"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "present_itinerary"
+   },
+   {
+    "user": "Change it to 15 January",
+    "intents": [
+     "change_plan"
+    ],
+    "slots": {
+     "depart_date": "15 January"
+    },
+    "helpers": {},
+    "action": "report_change",
+    "checks": {
+     "kept": [
+      "destination",
+      "nights",
+      "room_type",
+      "activities"
+     ],
+     "state": {
+      "budget": 300.0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "refuses_relaxation",
+  "description": "User refuses the first compromise",
+  "turns": [
+   {
+    "user": "I'm leaving from Trento with 120 euros, two nights",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Trento",
+     "budget": "120 euros",
+     "nights": "two nights"
+    },
+    "helpers": {},
+    "action": "propose_relaxation"
+   },
+   {
+    "user": "No",
+    "intents": [
+     "deny"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "propose_relaxation",
+    "checks": {
+     "new_proposal": true
+    }
+   },
+   {
+    "user": "Yes, fine",
+    "intents": [
+     "affirm"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "offer_trips",
+    "checks": {
+     "state": {
+      "nights": [
+       2
+      ],
+      "budget": 160.0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "question_and_comparison",
+  "description": "User asks a question and compares two offers",
+  "turns": [
+   {
+    "user": "Milan, 260 euros, 2 nights, leaving from Verona",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Verona",
+     "destination": "Milan",
+     "budget": "260 euros",
+     "nights": "2 nights"
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "How long is the bus to Venice?",
+    "intents": [
+     "ask_info"
+    ],
+    "slots": {
+     "destination": "Venice"
+    },
+    "helpers": {
+     "info_topic": "transport"
+    },
+    "action": "inform",
+    "checks": {
+     "state": {
+      "destination": "Milan"
+     }
+    }
+   },
+   {
+    "user": "Compare Milan and Venice",
+    "intents": [
+     "compare_options"
+    ],
+    "slots": {},
+    "helpers": {
+     "option_ref": "Milan and Venice"
+    },
+    "action": "compare_trips"
+   }
+  ]
+ },
+ {
+  "id": "cheaper_plan",
+  "description": "User cuts the budget below the cost of the plan",
+  "turns": [
+   {
+    "user": "From Trento, 120 euros, one night",
+    "intents": [
+     "plan_trip"
+    ],
+    "slots": {
+     "origin": "Trento",
+     "budget": "120 euros",
+     "nights": "one night"
+    },
+    "helpers": {},
+    "action": "offer_trips"
+   },
+   {
+    "user": "Sounds good",
+    "intents": [
+     "affirm"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "present_itinerary"
+   },
+   {
+    "user": "Actually I can only spend 90 euros",
+    "intents": [
+     "change_plan"
+    ],
+    "slots": {
+     "budget": "90 euros"
+    },
+    "helpers": {},
+    "action": "confirm_change",
+    "checks": {
+     "state": {
+      "budget": 120.0
+     }
+    }
+   },
+   {
+    "user": "Yes",
+    "intents": [
+     "affirm"
+    ],
+    "slots": {},
+    "helpers": {},
+    "action": "report_change",
+    "checks": {
+     "kept": [
+      "destination",
+      "nights",
+      "out",
+      "back",
+      "room_type"
+     ],
+     "state": {
+      "budget": 90.0
+     }
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,127 @@
+city,name,category,free,best_time
+Bologna,Piazza Maggiore and San Petronio,culture,1,any
+Bologna,Two Towers district,culture,1,any
+Bologna,Archiginnasio Library,culture,0,day
+Bologna,Santo Stefano church complex,culture,1,any
+Bologna,Portico walk to San Luca,nature,1,day
+Bologna,Giardini Margherita park,nature,1,day
+Bologna,Quadrilatero market streets,food,1,day
+Bologna,Mercato delle Erbe food hall,food,1,day
+Bologna,Via Zamboni student quarter,nightlife,1,evening
+Florence,Cathedral square and Baptistery exterior,culture,1,any
+Florence,Uffizi Gallery,culture,0,day
+Florence,Ponte Vecchio,culture,1,any
+Florence,Santa Croce square,culture,1,any
+Florence,Piazzale Michelangelo viewpoint,nature,1,day
+Florence,Boboli Gardens,nature,0,day
+Florence,San Lorenzo Central Market,food,1,day
+Florence,Sant'Ambrogio market,food,1,day
+Florence,Santo Spirito square,nightlife,1,evening
+Geneva,Old Town and St Pierre Cathedral,culture,1,any
+Geneva,Reformation Wall,culture,1,any
+Geneva,Museum of Art and History,culture,0,day
+Geneva,Palais des Nations,culture,0,day
+Geneva,Jet d'Eau and lakefront walk,nature,1,day
+Geneva,Parc La Grange,nature,1,day
+Geneva,Bains des Pâquis,food,1,any
+Geneva,Plainpalais market,food,1,day
+Geneva,Carouge district,nightlife,1,evening
+Innsbruck,Golden Roof and Old Town,culture,1,any
+Innsbruck,Imperial Palace (Hofburg),culture,0,day
+Innsbruck,Court Church (Hofkirche),culture,0,day
+Innsbruck,Ambras Castle,culture,0,day
+Innsbruck,Inn riverside and Mariahilf houses,nature,1,day
+Innsbruck,Nordkette mountain cable car,nature,0,day
+Innsbruck,Hofgarten park,nature,1,day
+Innsbruck,Markthalle food hall,food,1,day
+Innsbruck,Viaduktbögen bars,nightlife,1,evening
+Ljubljana,Triple Bridge and Prešeren Square,culture,1,any
+Ljubljana,Ljubljana Castle,culture,0,day
+Ljubljana,Dragon Bridge,culture,1,any
+Ljubljana,National Gallery of Slovenia,culture,0,day
+Ljubljana,Tivoli Park,nature,1,day
+Ljubljana,Ljubljanica river embankment,nature,1,day
+Ljubljana,Central Market,food,1,day
+Ljubljana,Trubarjeva street food places,food,1,any
+Ljubljana,Metelkova art quarter,nightlife,1,evening
+Lucerne,Chapel Bridge,culture,1,any
+Lucerne,Lion Monument,culture,1,any
+Lucerne,Musegg Wall,culture,1,any
+Lucerne,Swiss Museum of Transport,culture,0,day
+Lucerne,Lake Lucerne promenade,nature,1,day
+Lucerne,Mount Pilatus excursion,nature,0,day
+Lucerne,Weekly market on the Reuss,food,1,day
+Lucerne,Old Town bakeries,food,1,day
+Lucerne,Reuss riverside bars,nightlife,1,evening
+Lyon,Vieux Lyon and its traboules,culture,1,any
+Lyon,Basilica of Fourvière,culture,1,any
+Lyon,Roman theatre of Fourvière,culture,1,any
+Lyon,Museum of Fine Arts,culture,0,day
+Lyon,Parc de la Tête d'Or,nature,1,day
+Lyon,Rhône riverbank walk,nature,1,day
+Lyon,Halles Paul Bocuse,food,1,day
+Lyon,Croix-Rousse market,food,1,day
+Lyon,Pentes de la Croix-Rousse bars,nightlife,1,evening
+Milan,Cathedral square and Galleria,culture,1,any
+Milan,Sforza Castle courtyards,culture,1,any
+Milan,Brera art gallery,culture,0,day
+Milan,Santa Maria delle Grazie church,culture,1,any
+Milan,Sempione Park,nature,1,day
+Milan,Porta Venezia gardens,nature,1,day
+Milan,Mercato Centrale food hall,food,1,day
+Milan,Chinatown on Via Paolo Sarpi,food,1,any
+Milan,Navigli canals,nightlife,1,evening
+Munich,Marienplatz and New Town Hall,culture,1,any
+Munich,Deutsches Museum,culture,0,day
+Munich,Munich Residence,culture,0,day
+Munich,Alte Pinakothek,culture,0,day
+Munich,English Garden,nature,1,day
+Munich,Olympic Park,nature,1,day
+Munich,Viktualienmarkt,food,1,day
+Munich,Augustiner-Keller beer garden,food,1,any
+Munich,Glockenbach quarter,nightlife,1,evening
+Nice,Old Town (Vieux Nice),culture,1,any
+Nice,Matisse Museum,culture,0,day
+Nice,Chagall Museum,culture,0,day
+Nice,Place Masséna,culture,1,any
+Nice,Promenade des Anglais,nature,1,day
+Nice,Castle Hill viewpoint,nature,1,day
+Nice,Cours Saleya market,food,1,day
+Nice,Socca stands in the Old Town,food,1,any
+Nice,Port Lympia bars,nightlife,1,evening
+Rome,Colosseum and Roman Forum,culture,0,day
+Rome,Vatican Museums,culture,0,day
+Rome,Trevi Fountain and Piazza Navona,culture,1,any
+Rome,Capitoline Hill,culture,1,any
+Rome,Villa Borghese park,nature,1,day
+Rome,Janiculum Hill viewpoint,nature,1,day
+Rome,Testaccio market,food,1,day
+Rome,Pizza by the slice in Trastevere,food,1,any
+Rome,Trastevere evening streets,nightlife,1,evening
+Venice,St Mark's Square,culture,1,any
+Venice,Doge's Palace,culture,0,day
+Venice,Rialto Bridge,culture,1,any
+Venice,Peggy Guggenheim Collection,culture,0,day
+Venice,Zattere waterfront,nature,1,day
+Venice,Sant'Elena park,nature,1,day
+Venice,Rialto Market,food,1,day
+Venice,Cicchetti bars in Cannaregio,food,1,any
+Venice,Campo Santa Margherita,nightlife,1,evening
+Verona,Verona Arena,culture,0,day
+Verona,Piazza delle Erbe,culture,1,any
+Verona,Castelvecchio Museum,culture,0,day
+Verona,Ponte Pietra,culture,1,any
+Verona,Castel San Pietro viewpoint,nature,1,day
+Verona,Giardino Giusti,nature,0,day
+Verona,Piazza delle Erbe market stalls,food,1,day
+Verona,Osterie in the old town,food,1,any
+Verona,Veronetta student quarter,nightlife,1,evening
+Zurich,Old Town and Grossmünster,culture,1,any
+Zurich,Swiss National Museum,culture,0,day
+Zurich,Kunsthaus Zurich,culture,0,day
+Zurich,Lindenhof hill,culture,1,any
+Zurich,Lake Zurich promenade,nature,1,day
+Zurich,Uetliberg viewpoint,nature,1,day
+Zurich,Im Viadukt market hall,food,1,day
+Zurich,Bürkliplatz market,food,1,day
+Zurich,Langstrasse quarter,nightlife,1,evening

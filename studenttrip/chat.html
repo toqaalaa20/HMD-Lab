@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudentTrip</title>
+<style>
+  :root { color-scheme: light dark; --ground: light-dark(#f4f6f3, #171b19); --panel: light-dark(#fff, #202623);
+    --ink: light-dark(#1b2420, #e6ece8); --muted: light-dark(#5a6962, #9aa9a1); --line: light-dark(#d5ddd8, #35403a);
+    --accent: light-dark(#1c6b4a, #6cc79c); --on-accent: light-dark(#fff, #10201a); }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 340px; background: var(--ground);
+    color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { display: flex; flex-direction: column; min-height: 0; }
+  header { padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 1.1rem; margin: 0; }
+  #log { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .turn { max-width: 680px; padding: 10px 14px; border-radius: 10px; }
+  .user { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
+  .system { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); }
+  .turn p { margin: 0; }
+  pre { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  form { display: flex; gap: 8px; padding: 16px 24px; border-top: 1px solid var(--line); }
+  input { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; }
+  button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: inherit; cursor: pointer; }
+  form button { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  aside { border-left: 1px solid var(--line); background: var(--panel); padding: 16px 20px; overflow-y: auto; font-size: 14px; }
+  h2 { font-size: .95rem; margin: 20px 0 6px; } h2:first-child { margin-top: 0; }
+  dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; } .empty { color: var(--muted); margin: 0; }
+  @media (max-width: 800px) { body { grid-template: minmax(0, 1fr) 35dvh / minmax(0, 1fr); } aside { border: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>StudentTrip</h1><button id="restart" type="button">Restart</button></header>
+  <div id="log" aria-live="polite"></div>
+  <form><input aria-label="Your message" placeholder="From Trento, €120, two or three days" autocomplete="off" autofocus><button>Send</button></form>
+</main>
+<aside aria-label="Tracked state"></aside>
+<script>
+const log = document.querySelector("#log"), side = document.querySelector("aside"), form = document.querySelector("form");
+const input = form.querySelector("input"), send = form.querySelector("button");
+function add(kind, message, details) {
+  const turn = document.createElement("div"); turn.className = "turn " + kind;
+  const p = document.createElement("p"); p.textContent = message; turn.append(p);
+  if (details) { const pre = document.createElement("pre"); pre.textContent = details; turn.append(pre); }
+  log.append(turn); turn.scrollIntoView({ block: kind === "user" ? "end" : "start" });
+}
+const text = v => v === null || v === undefined ? "no preference" : Array.isArray(v) ? v.join(", ") : String(v);
+function section(title, entries) {
+  const h = document.createElement("h2"); h.textContent = title; side.append(h);
+  if (!entries.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "None"; side.append(p); return; }
+  const dl = document.createElement("dl");
+  for (const [k, v] of entries) { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); }
+  side.append(dl);
+}
+function show(a) {
+  side.replaceChildren();
+  if (a.action) section("Last decision", [["understood", a.nlu.intents.join(", ") || "nothing"], ["action", a.action], ["rule", a.rule], ["wording", a.reply_source]]);
+  const s = a.state;
+  section("Requirements", Object.entries(s.slots).map(([k, v]) => [k, `${text(v.value)} (${v.strength}, ${v.status})`]));
+  section("Still missing", s.missing.map(m => [m, ""]));
+  section("Offered", s.offers.map((o, i) => [i + 1, o]));
+  section("Refused", Object.entries(s.refused).filter(([, v]) => v.length).map(([k, v]) => [k, v.join(", ")]));
+  section("Waiting for yes or no", s.pending ? Object.entries(s.pending.updates).map(([k, v]) => [k, text(v)]) : []);
+  section("Selected plan", s.plan ? Object.entries(s.plan).map(([k, v]) => [k, k === "total" ? "€" + v : text(v)]) : []);
+}
+async function post(path, body) {
+  send.disabled = true;
+  try {
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status);
+    const a = await r.json(); add("system", a.message, a.details); show(a);
+  } catch { add("system", "Something went wrong. Check the terminal where StudentTrip is running."); }
+  send.disabled = false; input.focus();
+}
+form.addEventListener("submit", e => { e.preventDefault(); const t = input.value.trim(); if (!t || send.disabled) return; input.value = ""; add("user", t); post("/message", { text: t }); });
+document.querySelector("#restart").addEventListener("click", () => { log.replaceChildren(); post("/restart", {}); });
+post("/restart", {});
+</script>
+</body>
+</html>
